@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Form - Fire's Custom Miniatures</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f4f4f4;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1f1f1f;
+            padding: 1rem 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #dc2626;
+        }
+
+        /* Main Section */
+        section {
+            background: white;
+            margin: 2rem 0;
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        section h2 {
+            color: #dc2626;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 3px solid #dc2626;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Form Styles */
+        .order-form {
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .form-section {
+            background: #f9f9f9;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid #dc2626;
+        }
+
+        .form-section h3 {
+            color: #dc2626;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group input[type="number"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #dc2626;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .radio-option input,
+        .checkbox-option input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #dc2626;
+        }
+
+        .info-box {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: white;
+            padding: 1.25rem 3.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            margin: 2rem auto;
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .submit-btn:hover::after {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(220, 38, 38, 0.6);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Custom Order Form</h1>
+            <p>Let's bring your character to life!</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#skills">Skills</a></li>
+            <li><a href="index.html#process">Process</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="order">
+            <h2>Custom Order Form</h2>
+            <p style="margin-bottom: 2rem;">Please fill out this form completely and accurately. Fields marked with <span class="required">*</span> are required. The more detail you provide, the better I can bring your vision to life!</p>
+
+            <form class="order-form" id="customOrderForm">
+                <!-- Contact Information -->
+                <div class="form-section">
+                    <h3>Contact Information</h3>
+                    <div class="form-group">
+                        <label for="fullName">Full Name <span class="required">*</span></label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                </div>
+
+                <!-- Shipping Information -->
+                <div class="form-section">
+                    <h3>Shipping Address</h3>
+                    <div class="form-group">
+                        <label for="address">Street Address <span class="required">*</span></label>
+                        <input type="text" id="address" name="address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City <span class="required">*</span></label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State/Province <span class="required">*</span></label>
+                        <input type="text" id="state" name="state" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="zipCode">ZIP/Postal Code <span class="required">*</span></label>
+                        <input type="text" id="zipCode" name="zipCode" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="country">Country <span class="required">*</span></label>
+                        <input type="text" id="country" name="country" required>
+                    </div>
+                </div>
+
+                <!-- Character Details -->
+                <div class="form-section">
+                    <h3>Character Design</h3>
+                    <div class="form-group">
+                        <label for="characterName">Character Name/Title <span class="required">*</span></label>
+                        <input type="text" id="characterName" name="characterName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="characterDescription">Detailed Character Description (including pose/action) <span class="required">*</span></label>
+                        <textarea id="characterDescription" name="characterDescription" required placeholder="Describe your character in detail: race/species, class/profession, appearance, clothing, armor, weapons, accessories, AND preferred pose/action"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Do you have reference images? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="refYes" name="hasReferences" value="yes" required>
+                                <label for="refYes">Yes, I will provide reference images</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="refNo" name="hasReferences" value="no" required>
+                                <label for="refNo">No, please design from my description</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="referenceLinks">Reference Image Links or Upload Instructions</label>
+                        <textarea id="referenceLinks" name="referenceLinks" placeholder="Provide links to reference images OR email them to Fire6462@gmail.com using the same email address you filled out in this form"></textarea>
+                    </div>
+                </div>
+
+                <!-- Size and Scale -->
+                <div class="form-section">
+                    <h3>Miniature Specifications</h3>
+                    <div class="form-group">
+                        <label for="scale">Preferred Scale/Size <span class="required">*</span></label>
+                        <select id="scale" name="scale" required>
+                            <option value="">Select a scale...</option>
+                            <option value="28mm">28mm (Standard tabletop gaming)</option>
+                            <option value="32mm">32mm (Heroic scale)</option>
+                            <option value="54mm">54mm (Display scale)</option>
+                            <option value="75mm">75mm (Large display - Maximum size)</option>
+                            <option value="custom">Custom size (contact me after placing your order if larger than 75mm)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="customSize">Custom Size Specifications (if selected above)</label>
+                        <input type="text" id="customSize" name="customSize" placeholder="e.g., 40mm tall, 3 inches, etc.">
+                    </div>
+                    <div class="form-group">
+                        <label>Does the character need a base? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="baseYes" name="needsBase" value="yes" required>
+                                <label for="baseYes">Yes, include a base</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="baseNo" name="needsBase" value="no" required>
+                                <label for="baseNo">No base needed</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="baseType">Base Type (if yes above)</label>
+                        <select id="baseType" name="baseType">
+                            <option value="">Select base type...</option>
+                            <option value="plain">Plain circular base</option>
+                            <option value="textured">Textured base (stone, grass, etc.)</option>
+                            <option value="custom">Custom base design (describe below)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Printing Options -->
+                <div class="form-section">
+                    <h3>Printing Preferences</h3>
+                    <div class="info-box">
+                        <strong>Note:</strong> All prints are made with high-quality PLA filament using FDM printing technology.
+                    </div>
+                    <div class="form-group">
+                        <label for="filamentColor">Filament Color Preference <span class="required">*</span></label>
+                        <select id="filamentColor" name="filamentColor" required>
+                            <option value="">Select color...</option>
+                            <option value="white">White (best for painting)</option>
+                            <option value="gray">Gray (best for painting)</option>
+                            <option value="black">Black</option>
+                            <option value="natural">Natural/Beige</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Painting Options -->
+                <div class="form-section">
+                    <h3>Painting & Finishing</h3>
+                    <div class="form-group">
+                        <label>Painting Service Level <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="paintNone" name="paintingLevel" value="none" required>
+                                <label for="paintNone">No painting (unpainted print only)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="paintBasic" name="paintingLevel" value="basic" required>
+                                <label for="paintBasic">Basic paint job (base colors, simple shading)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="paintStandard" name="paintingLevel" value="standard" required>
+                                <label for="paintStandard">Standard paint job (detailed colors, shading, highlights)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="paintPremium" name="paintingLevel" value="premium" required>
+                                <label for="paintPremium">Premium paint job (high detail, advanced techniques, weathering)</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="colorScheme">Paint Job Description <span class="required">*</span></label>
+                        <textarea id="colorScheme" name="colorScheme" required placeholder="Describe your desired paint job: armor colors, skin tone, hair color, clothing colors, weapon colors, any special effects, level of detail, etc."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="paintReferences">Paint Reference Links (optional)</label>
+                        <textarea id="paintReferences" name="paintReferences" placeholder="Provide links to color scheme references or examples of painting style you like"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Special Finishing Techniques</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="weathering" name="finishing" value="weathering">
+                                <label for="weathering">Weathering/battle damage</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="metallic" name="finishing" value="metallic">
+                                <label for="metallic">Metallic effects (gold, silver, bronze)</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="glowing" name="finishing" value="glowing">
+                                <label for="glowing">Glowing effects (magic, eyes, weapons)</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="blood" name="finishing" value="blood">
+                                <label for="blood">Blood/gore effects</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="varnish" name="finishing" value="varnish">
+                                <label for="varnish">Protective varnish coating</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Details -->
+                <div class="form-section">
+                    <h3>Project Requirements</h3>
+                    <div class="form-group">
+                        <label for="quantity">Quantity <span class="required">*</span></label>
+                        <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Is this for commercial use? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="commercialYes" name="commercial" value="yes" required>
+                                <label for="commercialYes">Yes (will be resold or used commercially)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="commercialNo" name="commercial" value="no" required>
+                                <label for="commercialNo">No (personal use only)</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Do you need the digital STL file? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="stlYes" name="needsSTL" value="yes" required>
+                                <label for="stlYes">Yes, please include the STL file</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="stlNo" name="needsSTL" value="no" required>
+                                <label for="stlNo">No, physical print only</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terms and Agreements -->
+                <div class="form-section">
+                    <h3>Terms & Agreements</h3>
+                    <div class="warning-box">
+                        <strong>Please read carefully and confirm your understanding:</strong>
+                    </div>
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="termsRevisions" name="termsRevisions" required>
+                                <label for="termsRevisions"><strong>I understand that I am entitled to reasonable revisions during the design phase, but major changes after approval may incur additional fees. <span class="required">*</span></strong></label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="termsTimeline" name="termsTimeline" required>
+                                <label for="termsTimeline"><strong>I understand that custom work takes time and the timeline will be communicated after reviewing my order. <span class="required">*</span></strong></label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="termsPayment" name="termsPayment" required>
+                                <label for="termsPayment"><strong>I understand that a deposit may be required before work begins, with final payment due before shipping. <span class="required">*</span></strong></label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="termsShipping" name="termsShipping" required>
+                                <label for="termsShipping"><strong>I understand that shipping costs are separate and will be calculated based on my location. <span class="required">*</span></strong></label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="termsLimitations" name="termsLimitations" required>
+                                <label for="termsLimitations"><strong>I understand that FDM 3D printing has limitations and some extremely fine details may not be possible. <span class="required">*</span></strong></label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="termsIP" name="termsIP" required>
+                                <label for="termsIP"><strong>I confirm that my character concept does not infringe on any copyrights or trademarks (unless for personal use only). <span class="required">*</span></strong></label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="termsPhotos" name="termsPhotos">
+                                <label for="termsPhotos"><strong>I consent to Fire's Custom Miniatures using photos of my completed miniature for portfolio and promotional purposes. (Optional)</strong></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div class="form-section">
+                    <h3>Additional Information</h3>
+                    <div class="form-group">
+                        <label for="additionalNotes">Any Other Details, Questions, or Special Requests</label>
+                        <textarea id="additionalNotes" name="additionalNotes" placeholder="Share anything else I should know about your project..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="howHeard">How did you hear about my services?</label>
+                        <select id="howHeard" name="howHeard">
+                            <option value="">Select...</option>
+                            <option value="search">Online search</option>
+                            <option value="social">Social media</option>
+                            <option value="friend">Friend/referral</option>
+                            <option value="etsy">Etsy</option>
+                            <option value="forum">Online forum/community</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="warning-box" style="margin-top: 2rem;">
+                    <strong>Important:</strong> After submitting this form, you will receive an email confirmation. I will review your order and contact you within 2-3 business days with a detailed quote, timeline, and any clarifying questions. Please ensure your email address is correct!
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Custom Order Request</button>
+            </form>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Fire's Custom Miniatures. All rights reserved.</p>
+            <p><a href="index.html" style="color: #dc2626; text-decoration: none;">Back to Home</a></p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('customOrderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const orderData = {};
+            
+            for (let [key, value] of formData.entries()) {
+                if (orderData[key]) {
+                    // Handle multiple values (checkboxes)
+                    if (!Array.isArray(orderData[key])) {
+                        orderData[key] = [orderData[key]];
+                    }
+                    orderData[key].push(value);
+                } else {
+                    orderData[key] = value;
+                }
+            }
+            
+            // Create formatted order summary
+            let orderSummary = "CUSTOM MINIATURE ORDER REQUEST\n";
+            orderSummary += "=================================\n\n";
+            
+            orderSummary += "CONTACT INFORMATION:\n";
+            orderSummary += `Name: ${orderData.fullName}\n`;
+            orderSummary += `Email: ${orderData.email}\n`;
+            orderSummary += `Phone: ${orderData.phone || 'Not provided'}\n\n`;
+            
+            orderSummary += "SHIPPING ADDRESS:\n";
+            orderSummary += `${orderData.address}\n`;
+            orderSummary += `${orderData.city}, ${orderData.state} ${orderData.zipCode}\n`;
+            orderSummary += `${orderData.country}\n\n`;
+            
+            orderSummary += "CHARACTER DETAILS:\n";
+            orderSummary += `Name: ${orderData.characterName}\n`;
+            orderSummary += `Description: ${orderData.characterDescription}\n`;
+            orderSummary += `Has References: ${orderData.hasReferences}\n`;
+            if (orderData.referenceLinks) {
+                orderSummary += `References: ${orderData.referenceLinks}\n`;
+            }
+            orderSummary += "\n";
+            
+            orderSummary += "SPECIFICATIONS:\n";
+            orderSummary += `Scale: ${orderData.scale}\n`;
+            if (orderData.customSize) {
+                orderSummary += `Custom Size: ${orderData.customSize}\n`;
+            }
+            orderSummary += `Needs Base: ${orderData.needsBase}\n`;
+            if (orderData.baseType) {
+                orderSummary += `Base Type: ${orderData.baseType}\n`;
+            }
+            orderSummary += `Filament Color: ${orderData.filamentColor}\n\n`;
+            
+            orderSummary += "PAINTING:\n";
+            orderSummary += `Level: ${orderData.paintingLevel}\n`;
+            orderSummary += `Paint Job Description: ${orderData.colorScheme}\n`;
+            if (orderData.paintReferences) {
+                orderSummary += `References: ${orderData.paintReferences}\n`;
+            }
+            if (orderData.finishing) {
+                const finishingArray = Array.isArray(orderData.finishing) ? orderData.finishing : [orderData.finishing];
+                orderSummary += `Special Finishing: ${finishingArray.join(', ')}\n`;
+            }
+            orderSummary += "\n";
+            
+            orderSummary += "PROJECT DETAILS:\n";
+            orderSummary += `Quantity: ${orderData.quantity}\n`;
+            orderSummary += `Commercial Use: ${orderData.commercial}\n`;
+            orderSummary += `Needs STL: ${orderData.needsSTL}\n\n`;
+            
+            orderSummary += "TERMS ACCEPTED:\n";
+            orderSummary += `Revisions Policy: ${orderData.termsRevisions ? 'Accepted' : 'Not accepted'}\n`;
+            orderSummary += `Timeline Policy: ${orderData.termsTimeline ? 'Accepted' : 'Not accepted'}\n`;
+            orderSummary += `Payment Policy: ${orderData.termsPayment ? 'Accepted' : 'Not accepted'}\n`;
+            orderSummary += `Shipping Policy: ${orderData.termsShipping ? 'Accepted' : 'Not accepted'}\n`;
+            orderSummary += `Printing Limitations: ${orderData.termsLimitations ? 'Accepted' : 'Not accepted'}\n`;
+            orderSummary += `IP Confirmation: ${orderData.termsIP ? 'Accepted' : 'Not accepted'}\n`;
+            orderSummary += `Portfolio/Promo Consent: ${orderData.termsPhotos ? 'Yes' : 'No'}\n\n`;
+            
+            if (orderData.additionalNotes) {
+                orderSummary += "ADDITIONAL NOTES:\n";
+                orderSummary += `${orderData.additionalNotes}\n\n`;
+            }
+            
+            orderSummary += `How They Heard: ${orderData.howHeard || 'Not specified'}\n`;
+            
+            // In a real implementation, this would be sent to a server
+            // For now, we'll display it and offer to copy
+            alert('Order form submitted successfully!\n\nIn a production environment, this would be sent to your email or database.\n\nFor now, check the console (F12) to see the formatted order data.');
+            console.log(orderSummary);
+            console.log('Raw JSON Data:', orderData);
+            
+            // Optionally reset form
+            if (confirm('Would you like to download your order details?')) {
+                // Create downloadable text file
+                const blob = new Blob([orderSummary], { type: 'text/plain' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `order_${orderData.characterName.replace(/\s+/g, '_')}_${Date.now()}.txt`;
+                a.click();
+                window.URL.revokeObjectURL(url);
+            }
+        });
+    </script>
+</body>
+</html>
